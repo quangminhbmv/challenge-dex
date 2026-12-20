@@ -29,16 +29,16 @@ export default deployScript(
       args: [balloons.address],
     });
 
-    // // CHECKPOINT 2: Replace with your front-end address to get 10 balloons on deploy.
-    // // Default is the Hardhat test account #1 — works out-of-the-box on local.
-    // const frontendAddress = "YOUR_FRONTEND_ADDRESS";
-    // await execute(balloons, { functionName: "transfer", args: [frontendAddress, parseEther("10")], account: deployer });
+    // CHECKPOINT 2: Replace with your front-end address to get 10 balloons on deploy.
+    // Default is the Hardhat test account #1 — works out-of-the-box on local.
+    const frontendAddress = "0xdC7764f33192dB9B4EbE4cacCb607a3d0FC59c96";
+    await execute(balloons, { functionName: "transfer", args: [frontendAddress, parseEther("10")], account: deployer });
 
-    // // CHECKPOINT 3: Uncomment to init DEX on deploy:
-    // console.log("Approving DEX (" + dex.address + ") to take Balloons from main account...");
-    // await execute(balloons, { functionName: "approve", args: [dex.address, parseEther("100")], account: deployer });
-    // console.log("INIT exchange...");
-    // await execute(dex, { functionName: "init", args: [parseEther("5")], value: parseEther("5"), account: deployer });
+    // CHECKPOINT 3: Uncomment to init DEX on deploy:
+    console.log("Approving DEX (" + dex.address + ") to take Balloons from main account...");
+    await execute(balloons, { functionName: "approve", args: [dex.address, parseEther("100")], account: deployer });
+    console.log("INIT exchange...");
+    await execute(dex, { functionName: "init", args: [parseEther("1")], value: parseEther("1"), account: deployer });
   },
   // Tags are useful if you have multiple deploy files and only want to run one of them.
   // e.g. yarn deploy --tags DEX
